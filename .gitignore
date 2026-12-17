@@ -1,0 +1,11 @@
+__pycache__/
+graphify-out/
+*.log
+frames/
+casos/*/processor*
+
+__pycache__/
+graphify-out/
+casos/
+frames/
+.pytest_cache/
