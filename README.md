@@ -4,7 +4,7 @@ Se compara la rigidez vertical de dos ménsulas con el mismo volumen de material
 
 ## Modelo y medición
 
-Se adaptó el ejemplo de minimización de la flexibilidad de JAX-FEM en `docs/source/learn/topology_optimization/example.ipynb`. Se usó el clon de Magi en la revisión `01d11bdb57aa76dcfe7189e0e77d067960c2a6ac`. Con FiniteElement de JAX-FEM se obtuvieron los gradientes físicos y pesos de integración de cuatro puntos por cuadrilátero bilineal. Se ensambló la matriz de rigidez con NumPy y se resolvió el sistema disperso con SciPy en doble precisión.
+Se adaptó el ejemplo de minimización de la flexibilidad de JAX-FEM en `docs/source/learn/topology_optimization/example.ipynb`. Se usó el clon local en la revisión `01d11bdb57aa76dcfe7189e0e77d067960c2a6ac`. Con FiniteElement de JAX-FEM se obtuvieron los gradientes físicos y pesos de integración de cuatro puntos por cuadrilátero bilineal. Se ensambló la matriz de rigidez con NumPy y se resolvió el sistema disperso con SciPy en doble precisión.
 
 Se dividió el dominio en 96 × 50 celdas de 2 mm de lado. Para el diseño a mano se seleccionaron los centros contenidos en un triángulo rectángulo de 80 mm de altura. La última celda quedó fuera del triángulo por el criterio de selección. Se trasladó la celda superior izquierda a la punta para aplicar la fuerza directamente al material y conservar las 1 920 celdas, equivalentes a 38,4 cm³.
 
@@ -23,14 +23,14 @@ De la Tabla 1 se obtiene una rigidez 11,009 veces la de referencia, es decir, un
 
 Se verificaron la conectividad por caras y el equilibrio mediante una segunda integración de las fuerzas internas independiente de JAX-FEM. Quedan pendientes la convergencia al refinar la malla y la validación experimental. No se consideraron plasticidad, pandeo ni restricciones de fabricación. La deformación se amplificó 70 veces para visualizarla. Se escaló la solución lineal al variar la carga, sin calcular una respuesta dinámica. El color durante las iteraciones indica densidad relativa.
 
-## Reproducción en Magi
+## Reproducción
 
 Desde la raíz del repositorio se ejecutan los siguientes comandos con el entorno local de JAX-FEM y Python del sistema con NumPy, SciPy, Pillow y pytest.
 
 ```bash
-JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 PYTHONPATH=$HOME/jax-fem ~/conda-envs/jax-fem/bin/python scripts/modelo.py
+JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 PYTHONPATH=<ruta-de-jax-fem> python3 scripts/modelo.py
 python3 -m pytest -q
 bash scripts/render.sh
 ```
 
-Se requieren FFmpeg con libx264 y AAC, Montserrat en `~/.fonts/Montserrat-Variable.ttf` o DejaVu Sans, y el tema propio `~/musica-reoxlab/reoxlab-tema-ambiente-45s-norm.wav`. El archivo `resultados/campos.npz` contiene las densidades, las dos máscaras binarias y los desplazamientos nodales en metros. Para repetir únicamente el montaje basta ejecutar el último comando.
+Se requieren FFmpeg con libx264 y AAC, Montserrat en `Montserrat instalada` o DejaVu Sans, y el tema propio `assets/`. El archivo `resultados/campos.npz` contiene las densidades, las dos máscaras binarias y los desplazamientos nodales en metros. Para repetir únicamente el montaje basta ejecutar el último comando.
